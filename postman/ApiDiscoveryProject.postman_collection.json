@@ -1,0 +1,109 @@
+{
+  "info": {
+    "name": "API Discovery Project",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Run Discovery Scan",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"baseUrl\": \"http://localhost:8090/mock\",\n  \"jwtToken\": \"Bearer user-token\",\n  \"seedPaths\": [\n    \"/api/users\",\n    \"/api/admin\",\n    \"/api/orders\",\n    \"/api/health\"\n  ],\n  \"maxDepth\": 1,\n  \"timeoutMs\": 2500,\n  \"concurrency\": 6,\n  \"methods\": [\n    \"GET\",\n    \"POST\",\n    \"PUT\",\n    \"DELETE\"\n  ]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8090/api/v1/discovery/scan",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8090",
+          "path": [
+            "api",
+            "v1",
+            "discovery",
+            "scan"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Report by Job ID",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8090/api/v1/discovery/jobs/{{jobId}}",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8090",
+          "path": [
+            "api",
+            "v1",
+            "discovery",
+            "jobs",
+            "{{jobId}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Mock Target - Users",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer user-token"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8090/mock/api/users",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8090",
+          "path": [
+            "mock",
+            "api",
+            "users"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Mock Target - Admin",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer user-token"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8090/mock/api/admin",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8090",
+          "path": [
+            "mock",
+            "api",
+            "admin"
+          ]
+        }
+      }
+    }
+  ]
+}
